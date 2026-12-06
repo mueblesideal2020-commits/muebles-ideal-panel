@@ -116,6 +116,53 @@ details.grupo .dib { margin: 10px 0; }
 .msg { padding: 10px 12px; border-radius: 12px; font-size: .9rem; margin: 10px 0 0; }
 .msg.err { background: var(--bad-bg); color: var(--bad); } .msg.ok { background: var(--ok-bg); color: var(--ok); }
 .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 70; background: var(--marino); color: #fff; padding: 12px 20px; border-radius: 999px; font-size: .92rem; max-width: calc(100% - 32px); text-align: center; }
+/* Pestañas */
+.pest { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 5px; border-radius: 999px; background: var(--surface); box-shadow: var(--sombra); margin-bottom: 14px; }
+.pest button { min-height: 44px; border: 0; border-radius: 999px; background: none; color: var(--muted); font-weight: 700; cursor: pointer; }
+.pest button[aria-selected="true"] { background: var(--barra-act-bg); color: var(--barra-act-txt); }
+/* Planos de la IA */
+.dib.grande { padding: 4px; }
+.lamina { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #faf8f3; }
+.lamina svg { display: block; width: 100%; height: auto; }
+.dib.modulo svg { max-height: 280px; }
+.unid { display: inline-grid; grid-auto-flow: column; gap: 4px; padding: 4px; border-radius: 999px; background: var(--soft); margin: 0 0 12px; }
+.unid button { min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: none; color: var(--muted); font-weight: 700; cursor: pointer; }
+.unid button[aria-pressed="true"] { background: var(--azul); color: #fff; }
+@media print { .lamina { border: 0; break-after: page; } .lamina svg { max-height: 255mm; } }
+.vista { margin: 0; } .vista figcaption { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px 4px; }
+.tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+@media (max-width: 700px) { .tres { grid-template-columns: 1fr; } }
+.cl { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin: 0 4px 0 8px; vertical-align: -1px; border: 1px solid rgba(0,0,0,.2); }
+.barras { display: flex; flex-direction: column; gap: 4px; }
+.barra-l { display: flex; height: 20px; border: 1px solid #7d5a24; border-radius: 4px; overflow: hidden; font-size: .66rem; font-weight: 700; color: #141414; }
+.barra-l span { background: #e8cf9f; border-right: 1px solid #9a7230; display: flex; align-items: center; justify-content: center; white-space: nowrap; overflow: hidden; }
+.barra-l i { flex: 1; background: repeating-linear-gradient(45deg, #f3f0ea 0 4px, #e4dfd5 4px 8px); }
+.pasos-l { margin: 0; padding-left: 22px; } .pasos-l li { margin: 6px 0; }
+textarea { width: 100%; min-height: 90px; padding: 11px 14px; border: 1.5px solid var(--line); border-radius: 14px; background: var(--campo); resize: vertical; font: inherit; }
+textarea:focus { outline: none; border-color: var(--azul); background: var(--surface); }
+.sub-card { margin-top: 12px; padding: 14px; border-radius: 16px; background: var(--soft); }
+.btn.peligro { background: var(--bad-bg); color: var(--bad); }
+.link { background: none; border: 0; padding: 0; color: var(--azul); font-weight: 700; cursor: pointer; text-decoration: underline; }
+/* Se parece a */
+.refs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+.refs button { flex: none; width: 110px; display: flex; flex-direction: column; gap: 6px; align-items: center; padding: 8px; border-radius: 16px; border: 2px solid var(--line); background: var(--surface); color: var(--ink); font-weight: 700; font-size: .8rem; cursor: pointer; text-align: center; }
+.refs button i { width: 90px; height: 70px; border-radius: 10px; background: var(--soft) center/cover; }
+.refs button[aria-pressed="true"] { border-color: var(--azul); background: var(--barra-act-bg); }
+.refs .ia { font-size: .7rem; color: var(--azul); }
+/* Biblioteca */
+.modelos { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.modelo { display: flex; gap: 12px; align-items: center; padding: 12px; border: 0; border-radius: 20px; background: var(--surface); box-shadow: var(--sombra); text-align: left; cursor: pointer; color: var(--ink); animation: sube .45s cubic-bezier(.2,.9,.3,1) both; }
+.modelo .mp { width: 72px; height: 72px; flex: none; border-radius: 16px; background: var(--soft) center/cover; display: grid; place-items: center; font-size: 1.8rem; }
+.modelo .mt { min-width: 0; } .modelo b { display: block; font-family: var(--display); } .modelo small { display: block; color: var(--muted); font-size: .82rem; }
+.galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.gf { position: relative; border-radius: 12px; overflow: hidden; aspect-ratio: 1; background: var(--soft); }
+.gf img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gf > span { position: absolute; left: 4px; top: 2px; font-size: .9rem; }
+.gf-acc { position: absolute; right: 4px; top: 4px; display: flex; gap: 4px; }
+.gf-acc button { width: 28px; height: 28px; border: 0; border-radius: 50%; background: rgba(7,15,42,.65); color: #fff; cursor: pointer; font-weight: 700; }
+.aprend { margin: 0; padding-left: 18px; } .aprend li { margin: 4px 0; } .aprend button { margin-left: 6px; border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 1.1rem; }
+.vacio { color: var(--muted); text-align: center; padding: 24px; border: 1.5px dashed var(--line); border-radius: 18px; }
+label.btn input { display: none; }
 @keyframes sube { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @keyframes gira { to { transform: rotate(360deg); } }
 @page { size: letter; margin: 10mm; }
@@ -140,6 +187,8 @@ details.grupo .dib { margin: 10px 0; }
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-auth-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.12.2/firebase-firestore-compat.js"></script>
 <script src="estructura.js"></script>
+<script src="diseno.js"></script>
+<script src="gemini.js"></script>
 <script>
 firebase.initializeApp({
   apiKey: "AIzaSyBJXjU2TUQvCa7xxe1bEa8WchLrn8LDsyM",
@@ -156,7 +205,7 @@ const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&a
 const toast = t => { const el = $("toast"); el.textContent = t; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => el.hidden = true, 3400); };
 const fmt = Estructura.fmt;
 const num = v => { const n = parseFloat(String(v == null ? "" : v).replace(",", ".")); return isFinite(n) ? n : 0; };
-const MODELO_DEF = "claude-sonnet-5-5";
+const MODELO_DEF = "gemini-3.6-flash";
 
 /* ---------- Tipos de mueble que entiende el despiece ---------- */
 const TIPOS = {
@@ -164,6 +213,8 @@ const TIPOS = {
   divan:    { n: "Sofá con diván", med: { largo: 280, fondo: 95, alto: 85, divanLargo: 160 } },
   divanL:   { n: "Sofá en L (modelo v7)", med: {} },
   sofaCama: { n: "Sofá cama (modelo v7)", med: {} },
+  sofaL:    { n: "Sofá en L a medida", med: { largo: 270, fondo: 180, alto: 85 }, soloIA: true },
+  sofaU:    { n: "Sofá en U a medida", med: { largo: 275, fondo: 185, alto: 85 }, soloIA: true },
   poltrona: { n: "Poltrona / butaca", med: { largo: 85, fondo: 85, alto: 90 } },
   cama:     { n: "Cama con cabecero", med: { largo: 200, fondo: 140, alto: 120 } }
 };
@@ -172,6 +223,8 @@ const MAT_PATA = { madera: "Madera", metal: "Metal", plastico: "Plástico" };
 
 /* Estado */
 let ROL = "", YO = "", CLAVE = null, MODELO = MODELO_DEF, FOTO = "", MINI = "", IA = null, OP = null, RES = null, HIST = [], paso = 1, pensando = false, errorIA = "";
+/* Diseño con IA y biblioteca del taller */
+let TAB = "despiece", BIB = [], REF = "", DIS = null, DIS_PREV = null, pensandoDis = false, errDis = "", correccion = "", EDIT = null, subiendo = "";
 
 auth.onAuthStateChanged(async u => {
   if (!u) { location.replace("index.html"); return; }
@@ -179,8 +232,11 @@ auth.onAuthStateChanged(async u => {
   if (YO === DUENO) ROL = "dueno";
   else { try { const d = await db.collection("equipo").doc(YO).get(); const x = d.exists ? d.data() : null; ROL = x && x.activo !== false && x.rol === "administrador" ? "admin" : ""; } catch (e) { ROL = ""; } }
   if (!ROL) { $("app").innerHTML = `<div class="card"><p>Esta sección es para el dueño y el administrador.</p><a class="btn borde" href="index.html">Volver al inicio</a></div>`; return; }
-  try { const c = await db.collection("ia").doc("clave").get(); if (c.exists) { CLAVE = c.data().clave || null; MODELO = c.data().modelo || MODELO_DEF; } } catch (e) { console.warn(e); }
+  try { const c = await db.collection("ia").doc("clave").get(); const k = c.exists ? MiIA.deDoc(c.data()) : null; if (k) { CLAVE = k.clave; MODELO = k.modelo; } } catch (e) { console.warn(e); }
   try { const h = await db.collection("despieces").orderBy("fecha", "desc").limit(12).get(); HIST = h.docs.map(d => Object.assign({ id: d.id }, d.data())); } catch (e) { console.warn(e); }
+  try { const b = await db.collection("biblioteca").get(); BIB = b.docs.map(d => Object.assign({ id: d.id }, d.data())); } catch (e) { console.warn("biblioteca", e); }
+  if (location.hash === "#biblioteca") TAB = "biblioteca";
+  try { Diseno.unidad(localStorage.getItem("mi-unidad") || "cm"); } catch (e) {}
   pintar();
 });
 
@@ -188,16 +244,22 @@ auth.onAuthStateChanged(async u => {
 function pintar(){
   $("app").innerHTML = `
     <section class="portada no-print"><small>Taller · Despiece</small><h1>Despiece con IA</h1>
-      <p>Tómale una foto al mueble, confirma las medidas y te doy la estructura, los cortes y los materiales.</p>
-      <div class="pasos" aria-hidden="true"><span class="${paso >= 1 ? "ok" : ""}"></span><span class="${paso >= 2 ? "ok" : ""}"></span><span class="${paso >= 3 ? "ok" : ""}"></span></div></section>
+      <p>${TAB === "biblioteca" ? "Enséñale a la IA cómo armas cada modelo: fotos, videos y tus notas." : "Tómale una foto al mueble, confirma las medidas y te doy los planos, la estructura, los cortes y los materiales."}</p>
+      ${TAB === "despiece" ? `<div class="pasos" aria-hidden="true"><span class="${paso >= 1 ? "ok" : ""}"></span><span class="${paso >= 2 ? "ok" : ""}"></span><span class="${paso >= 3 ? "ok" : ""}"></span></div>` : ""}</section>
+    <div class="pest no-print" role="tablist"><button type="button" role="tab" data-tab="despiece" aria-selected="${TAB === "despiece"}">Despiece</button><button type="button" role="tab" data-tab="biblioteca" aria-selected="${TAB === "biblioteca"}">Biblioteca del taller${BIB.length ? ` · ${BIB.length}` : ""}</button></div>
+    <div id="contenido"></div>`;
+  document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => { TAB = b.dataset.tab; EDIT = null; history.replaceState(null, "", TAB === "biblioteca" ? "#biblioteca" : location.pathname); pintar(); }));
+  if (TAB === "biblioteca") return pintarBiblioteca();
+  $("contenido").innerHTML = `
     ${!CLAVE ? bloqueClave() : ""}
     ${paso === 1 ? pasoFoto() : ""}
     ${paso >= 2 && OP ? pasoConfirmar() : ""}
     <div id="resultado"></div>
-    ${paso === 1 && HIST.length ? `<div class="card no-print"><h2>Despieces anteriores</h2><div class="hist">${HIST.map(h => `<button type="button" data-h="${h.id}"><img src="${h.mini || ""}" alt=""><span><b>${esc(h.nombre || (TIPOS[h.op && h.op.tipo] || {}).n || "Mueble")}</b><small>${esc(medTexto(h.op || {}))} · ${esc(fechaTs(h.fecha))}</small></span></button>`).join("")}</div></div>` : ""}
+    ${paso === 1 && HIST.length ? `<div class="card no-print"><h2>Despieces anteriores</h2><div class="hist">${HIST.map(h => `<button type="button" data-h="${h.id}"><img src="${h.mini || ""}" alt=""><span><b>${esc(h.nombre || (TIPOS[h.op && h.op.tipo] || {}).n || "Mueble")}</b><small>${esc(medTexto(h.op || {}))}${h.dis ? " · planos 3D" : ""} · ${esc(fechaTs(h.fecha))}</small></span></button>`).join("")}</div></div>` : ""}
     ${CLAVE && ROL === "dueno" ? `<p class="ayuda no-print" style="text-align:center"><button type="button" class="btn suave" id="b-clave-ed" style="min-height:36px;padding:4px 14px;font-size:.82rem">Ajustes de la IA</button></p><div id="clave-ed"></div>` : ""}`;
   eventos();
-  if (paso === 3 && RES) pintarResultado();
+  if (paso === 3 && (DIS || pensandoDis || errDis)) pintarDiseno();
+  else if (paso === 3 && RES) pintarResultado();
 }
 const fechaTs = t => { const d = t && t.toDate ? t.toDate() : t && t.seconds ? new Date(t.seconds * 1000) : null; return d ? d.toLocaleDateString("es-VE", { day: "numeric", month: "short" }) : ""; };
 const medTexto = o => o.tipo === "divanL" || o.tipo === "sofaCama" ? "medidas fijas" : o.tipo === "cama" ? `${fmt(num(o.fondo))} × ${fmt(num(o.largo))} cm` : `${fmt(num(o.largo))} × ${fmt(num(o.fondo))} cm`;
@@ -205,8 +267,8 @@ const medTexto = o => o.tipo === "divanL" || o.tipo === "sofaCama" ? "medidas fi
 function bloqueClave(){
   if (ROL !== "dueno") return `<div class="card"><h2>IA sin conectar</h2><p class="ayuda" style="margin:0">El dueño debe conectar la IA una vez. Mientras tanto puedes elegir el tipo de mueble a mano.</p></div>`;
   return `<div class="card no-print"><h2>Conectar la IA (una sola vez)</h2>
-    <p class="ayuda">1. Entra a <b>console.anthropic.com</b> con tu correo, agrega un saldo pequeño (con 5 $ alcanza para cientos de fotos) y crea una <b>API key</b>.<br>2. Pégala aquí. Se guarda en tu base de datos y solo la usan tú y el administrador.</p>
-    <label class="f">Clave de la API<input id="k-in" type="password" placeholder="sk-ant-…" autocomplete="off"></label>
+    <p class="ayuda">La IA es <b>Gemini de Google</b> (funciona en Venezuela).<br>1. Entra a <b>aistudio.google.com</b> con tu Gmail y toca <b>Get API key</b> → <b>Crear clave de API</b>. Es gratis.<br>2. Pégala aquí. Se guarda en tu base de datos y solo la usan tú y el administrador. MISTUDIO usa la misma clave.</p>
+    <label class="f">Clave de Gemini<input id="k-in" type="password" placeholder="AIza…" autocomplete="off"></label>
     <div class="acc" style="margin-top:10px"><button class="btn oro" type="button" id="k-ok">Guardar y probar</button></div><p class="msg" id="k-msg" hidden></p></div>`;
 }
 function pasoFoto(){
@@ -240,14 +302,16 @@ function pasoConfirmar(){
     </div></div>
     ${opciones("Tipo de mueble", "tipo", Object.fromEntries(Object.entries(TIPOS).map(([k, v]) => [k, v.n])), sug.tipo)}
     ${fijo ? `<p class="ayuda" style="margin-top:12px">Este modelo usa las medidas fijas del plano v7 del taller.</p>` : `
-      ${sofa && t !== "poltrona" ? opciones("Puestos", "puestos", { 1: "1", 2: "2", 3: "3", 4: "4" }, sug.puestos) : ""}
+      ${sofa && t !== "poltrona" && !TIPOS[t].soloIA ? opciones("Puestos", "puestos", { 1: "1", 2: "2", 3: "3", 4: "4" }, sug.puestos) : ""}
       ${sofa ? opciones("Brazos", "brazos", { ambos: "Ambos", izquierdo: "Solo izquierdo", derecho: "Solo derecho", ninguno: "Sin brazos" }, sug.brazos) : ""}
+      ${t === "sofaL" ? opciones("Lado de la esquina", "divanLado", { izquierda: "Izquierda", derecha: "Derecha" }, sug.divanLado) : ""}
       ${t === "divan" ? opciones("Lado del diván", "divanLado", { izquierda: "Izquierda", derecha: "Derecha" }, sug.divanLado) + opciones("Baúl en el diván", "baul", { true: "Sí", false: "No" }, sug.baul) : ""}
       ${cama ? opciones("Gavetas", "cantGavetas", { 0: "Sin gavetas", 2: "2", 4: "4" }, sug.gavetas) : ""}
       <div class="grupo-op"><span>Medidas en cm</span><div class="fila">
         ${cama ? campo("Ancho interior", "fondo", "colchón") + campo("Largo externo", "largo") + campo("Alto del cabecero", "altoCabecero", "desde el piso")
-          : campo("Largo total", "largo") + campo("Fondo total", "fondo") + campo("Alto del espaldar", "altoEspaldar", "desde la base")}
+          : campo("Largo total", "largo", t === "sofaU" ? "el lado de atrás" : "") + campo(t === "sofaL" || t === "sofaU" ? "Largo de los lados" : "Fondo total", "fondo", t === "sofaL" || t === "sofaU" ? "de atrás hacia adelante" : "") + campo("Alto del espaldar", "altoEspaldar", "desde la base")}
         ${t === "divan" ? campo("Largo del diván", "divanLargo", "con espaldar") : ""}
+        ${t === "sofaL" || t === "sofaU" ? campo("Fondo del asiento", "fondoAsiento", "de adelante al espaldar") : ""}
         ${sofa ? campo("Alto del brazo", "altoBrazo") + campo("Ancho del brazo", "anchoBrazo") : ""}
       </div></div>`}
     ${opciones("Apoyo en el piso", "soporte", SOPORTES, sug.soporte)}
@@ -255,7 +319,8 @@ function pasoConfirmar(){
     <div class="fila" style="margin-top:12px">
       ${OP.soporte !== "zocalo" ? campo(OP.soporte === "deslizadores" ? "Alto del deslizador" : "Alto de la pata", "altoPata", "cm") : ""}
     </div>
-    <div class="acc" style="margin-top:16px"><button class="btn oro" type="button" id="b-calcular">Calcular despiece</button><button class="btn borde" type="button" id="b-otra">Otra foto</button></div>
+    ${BIB.some(m => m.tipo !== "general") ? `<div class="grupo-op"><span>Se parece a este modelo de tu biblioteca</span><div class="refs">${BIB.filter(m => m.tipo !== "general").map(m => `<button type="button" data-ref="${m.id}" aria-pressed="${REF === m.id}"><i style="${m.portada ? `background-image:url('${m.portada}')` : ""}"></i>${esc(m.nombre)}${IA && IA.parecido === m.id ? '<span class="ia">· IA</span>' : ""}</button>`).join("")}<button type="button" data-ref="" aria-pressed="${!REF}"><i></i>Ninguno</button></div></div>` : ""}
+    <div class="acc" style="margin-top:16px">${CLAVE ? `<button class="btn oro" type="button" id="b-disenar">Diseñar planos con IA</button>${TIPOS[t].soloIA ? "" : `<button class="btn borde" type="button" id="b-calcular">Despiece rápido (motor)</button>`}` : TIPOS[t].soloIA ? `<p class="ayuda">Los sofás en L y en U a medida los diseña la IA: conéctala arriba.</p>` : `<button class="btn oro" type="button" id="b-calcular">Calcular despiece</button>`}<button class="btn borde" type="button" id="b-otra">Otra foto</button></div>
   </div>`;
 }
 
@@ -264,8 +329,10 @@ function eventos(){
   const fi = $("foto-in"); if (fi) fi.addEventListener("change", elegirFoto);
   const an = $("b-analizar"); if (an) an.addEventListener("click", analizar);
   const ma = $("b-manual"); if (ma) ma.addEventListener("click", () => { IA = null; OP = opsDesde({ tipo: "recto" }); paso = 2; pintar(); });
-  const ot = $("b-otra"); if (ot) ot.addEventListener("click", () => { FOTO = MINI = ""; IA = OP = RES = null; paso = 1; errorIA = ""; pintar(); window.scrollTo(0, 0); });
-  const ca = $("b-calcular"); if (ca) ca.addEventListener("click", () => { calcular(); });
+  const ot = $("b-otra"); if (ot) ot.addEventListener("click", reiniciar);
+  const ca = $("b-calcular"); if (ca) ca.addEventListener("click", () => { DIS = null; errDis = ""; calcular(); });
+  const di = $("b-disenar"); if (di) di.addEventListener("click", () => { DIS_PREV = null; correccion = ""; disenar(); });
+  document.querySelectorAll("[data-ref]").forEach(b => b.addEventListener("click", () => { REF = b.dataset.ref; document.querySelectorAll("[data-ref]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); }));
   document.querySelectorAll("[data-op]").forEach(b => b.addEventListener("click", () => {
     const k = b.dataset.op, v = b.dataset.v;
     if (k === "tipo") {
@@ -279,10 +346,12 @@ function eventos(){
     const y = window.scrollY; pintar(); window.scrollTo(0, y);
   }));
   document.querySelectorAll("[data-m]").forEach(i => i.addEventListener("input", () => { OP[i.dataset.m] = i.value; }));
-  document.querySelectorAll("[data-h]").forEach(b => b.addEventListener("click", () => { const h = HIST.find(x => x.id === b.dataset.h); if (!h) return; MINI = FOTO = h.mini || ""; IA = h.ia || null; OP = Object.assign({}, h.op); calcular(true); }));
+  document.querySelectorAll("[data-h]").forEach(b => b.addEventListener("click", () => { const h = HIST.find(x => x.id === b.dataset.h); if (!h) return; MINI = FOTO = h.mini || ""; IA = h.ia || null; OP = Object.assign({}, h.op); REF = h.ref || "";
+    if (h.dis) { try { DIS = Diseno.normalizar(JSON.parse(h.dis)); paso = 3; pintar(); setTimeout(() => $("resultado").scrollIntoView({ behavior: "smooth" }), 60); return; } catch (e) {} }
+    calcular(true); }));
   const kok = $("k-ok"); if (kok) kok.addEventListener("click", guardarClave);
   const ke = $("b-clave-ed"); if (ke) ke.addEventListener("click", () => {
-    $("clave-ed").innerHTML = `<div class="card no-print"><h2>Ajustes de la IA</h2><label class="f">Nueva clave de la API <small>déjala vacía para no cambiarla</small><input id="k-in" type="password" placeholder="sk-ant-…" autocomplete="off"></label>
+    $("clave-ed").innerHTML = `<div class="card no-print"><h2>Ajustes de la IA</h2><label class="f">Nueva clave de la API <small>déjala vacía para no cambiarla</small><input id="k-in" type="password" placeholder="AIza…" autocomplete="off"></label>
       <label class="f" style="margin-top:10px">Modelo <small>el que se usa para mirar las fotos</small><input id="k-mod" value="${esc(MODELO)}"></label>
       <div class="acc" style="margin-top:10px"><button class="btn oro" type="button" id="k-ok">Guardar y probar</button></div><p class="msg" id="k-msg" hidden></p></div>`;
     $("k-ok").addEventListener("click", guardarClave); ke.remove();
@@ -303,7 +372,7 @@ async function elegirFoto(e){
 const INSTRUCCION = `Eres un maestro tapicero y carpintero de una fábrica de muebles en Venezuela (Muebles Ideal). Mira la foto y describe el mueble para hacer el despiece de su ESTRUCTURA de madera.
 Responde SOLO con un objeto JSON válido, sin texto antes ni después, con estas claves:
 {
- "tipo": "recto" | "divan" | "divanL" | "sofaCama" | "poltrona" | "cama",
+ "tipo": "recto" | "divan" | "divanL" | "sofaL" | "sofaU" | "sofaCama" | "poltrona" | "cama",
  "descripcion": "frase corta en español, p. ej. 'Sofá de 3 puestos con brazos rectos y patas de madera'",
  "confianza": número de 0 a 1,
  "puestos": número de puestos o módulos de asiento (poltrona = 1; en diván, el diván cuenta como uno),
@@ -313,31 +382,24 @@ Responde SOLO con un objeto JSON válido, sin texto antes ni después, con estas
  "gavetas": 0 | 2 | 4 (solo camas),
  "soporte": "patas" | "deslizadores" | "zocalo",
  "materialPata": "madera" | "metal" | "plastico",
- "medidas": { "largo": cm, "fondo": cm, "altoEspaldar": cm, "altoBrazo": cm, "anchoBrazo": cm, "altoPata": cm, "divanLargo": cm, "altoCabecero": cm },
+ "medidas": { "largo": cm, "fondo": cm (en L o U: largo de los lados), "fondoAsiento": cm, "altoEspaldar": cm, "altoBrazo": cm, "anchoBrazo": cm, "altoPata": cm, "divanLargo": cm, "altoCabecero": cm },
  "notas": ["2 a 4 observaciones útiles para el taller: forma del brazo, capitoneado, cojines sueltos, curvas, etc."]
 }
-Reglas: "divanL" es un sofá en L grande con diván; "sofaCama" se abre en cama; "cama" es base con cabecero (en cama, "fondo" es el ANCHO interior del colchón y "largo" el largo externo, normalmente 200).
+Reglas: "sofaU" es un sofá en forma de U (asientos en tres lados); "sofaL" es un sofá esquinero en L con asientos en los dos lados; "divanL" es el modelo fijo del taller en L con diván (úsalo solo si coincide exactamente); "sofaCama" se abre en cama; "cama" es base con cabecero (en cama, "fondo" es el ANCHO interior del colchón y "largo" el largo externo, normalmente 200).
 "zocalo" = la base llega casi al piso sin patas visibles; "deslizadores" = topes muy bajos (1 a 3 cm) apenas visibles.
 Las medidas son estimadas por las proporciones de un mueble estándar (asiento a unos 43 cm del piso); usa números enteros y omite las que no apliquen.`;
 async function analizar(){
   if (!FOTO || !CLAVE || pensando) return;
   pensando = true; errorIA = ""; pintar();
   try {
-    const r = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: { "content-type": "application/json", "x-api-key": CLAVE, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" },
-      body: JSON.stringify({ model: MODELO, max_tokens: 900,
-        messages: [{ role: "user", content: [
-          { type: "image", source: { type: "base64", media_type: "image/jpeg", data: FOTO.split(",")[1] } },
-          { type: "text", text: INSTRUCCION } ] }] })
-    });
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(r.status === 401 ? "La clave de la IA no es válida. Revísala en Ajustes de la IA." : r.status === 400 && /credit|balance/i.test(JSON.stringify(j)) ? "La cuenta de la IA no tiene saldo. Recárgala en console.anthropic.com." : r.status === 404 ? `El modelo «${MODELO}» no existe. Cámbialo en Ajustes de la IA.` : (j.error && j.error.message) || "La IA no respondió (" + r.status + ").");
-    const texto = (j.content || []).filter(c => c.type === "text").map(c => c.text).join("");
-    const m = texto.match(/\{[\s\S]*\}/); if (!m) throw new Error("La IA no devolvió un resultado legible. Intenta de nuevo.");
-    IA = limpiarIA(JSON.parse(m[0]));
-    OP = opsDesde(IA); paso = 2; pensando = false; pintar();
-    setTimeout(() => { const c = document.querySelectorAll(".card")[CLAVE ? 1 : 2]; if (c) c.scrollIntoView({ behavior: "smooth", block: "start" }); }, 80);
+    const modelos = BIB.filter(m => m.tipo !== "general");
+    const lista = modelos.length ? `\n\nModelos que ya fabrica el taller (biblioteca). Si el mueble se parece a uno, pon su id en "parecido"; si no, "":\n${modelos.map(m => `- id ${m.id}: ${m.nombre} (${(TIPOS[m.tipo] || {}).n || m.tipo})${m.notas ? " · " + m.notas.slice(0, 120).replace(/\s+/g, " ") : ""}`).join("\n")}` : "";
+    const content = [{ type: "text", text: "La PRIMERA imagen es el mueble que hay que analizar." }, imgIA(FOTO), { type: "text", text: INSTRUCCION.replace('"notas":', '"parecido": "id del modelo parecido o vacío",\n "notas":') + lista }];
+    const refFotos = modelos.filter(m => m.portada).slice(0, 6);
+    if (refFotos.length) { content.splice(2, 0, { type: "text", text: "Portadas de los modelos de la biblioteca, en este orden: " + refFotos.map(m => m.id).join(", ") }); refFotos.forEach((m, i) => content.splice(3 + i, 0, imgIA(m.portada))); }
+    IA = limpiarIA(await llamarIA(content, 1200));
+    OP = opsDesde(IA); REF = IA.parecido && BIB.some(m => m.id === IA.parecido) ? IA.parecido : ""; paso = 2; pensando = false; pintar();
+    setTimeout(() => { const c = document.querySelector("#contenido .card:not(.no-clave)"); const cs = document.querySelectorAll("#contenido .card"); const t = cs[cs.length - 1 - (HIST.length ? 0 : 0)]; (document.querySelector('[data-op="tipo"]') || t || c).scrollIntoView({ behavior: "smooth", block: "center" }); }, 80);
   } catch (e) {
     console.error(e); pensando = false;
     errorIA = /Failed to fetch|NetworkError|Load failed/i.test(e.message) ? "No hay conexión con la IA. Revisa tu internet." : e.message;
@@ -351,7 +413,7 @@ function limpiarIA(a){
     puestos: Math.max(1, Math.min(6, Math.round(num(a.puestos) || 1))), brazos: ["ambos", "izquierdo", "derecho", "ninguno"].includes(a.brazos) ? a.brazos : "ambos",
     divanLado: a.divanLado === "derecha" ? "derecha" : "izquierda", baul: a.baul === true, gavetas: [0, 2, 4].includes(+a.gavetas) ? +a.gavetas : 0,
     soporte: SOPORTES[a.soporte] ? a.soporte : "patas", materialPata: MAT_PATA[a.materialPata] ? a.materialPata : "madera",
-    medidas: m, notas: (Array.isArray(a.notas) ? a.notas : []).map(n => String(n).slice(0, 160)).slice(0, 4) };
+    medidas: m, notas: (Array.isArray(a.notas) ? a.notas : []).map(n => String(n).slice(0, 160)).slice(0, 4), parecido: String(a.parecido || "").slice(0, 40) };
 }
 /* Opciones del formulario a partir de lo que dijo la IA (o valores típicos del taller) */
 function opsDesde(a){
@@ -360,7 +422,7 @@ function opsDesde(a){
     cantGavetas: a.gavetas || 0, soporte: a.soporte || "patas", matPata: a.materialPata || "madera",
     largo: med.largo, fondo: med.fondo, divanLargo: med.divanLargo || B.divanLargo,
     altoEspaldar: med.altoEspaldar || B.altoEspaldar, altoBrazo: med.altoBrazo || B.altoBrazo, anchoBrazo: med.anchoBrazo || B.anchoBrazo,
-    altoCabecero: med.altoCabecero || B.altoCabecero, altoPata: a.soporte === "zocalo" ? 1 : med.altoPata || (a.soporte === "deslizadores" ? 2 : B.altoPata) };
+    altoCabecero: med.altoCabecero || B.altoCabecero, fondoAsiento: med.fondoAsiento || 60, altoPata: a.soporte === "zocalo" ? 1 : med.altoPata || (a.soporte === "deslizadores" ? 2 : B.altoPata) };
   if (t === "cama") { o.fondo = Estructura.CAMAS[Object.keys(Estructura.CAMAS).sort((x, y) => Math.abs(Estructura.CAMAS[x].ancho - num(med.fondo)) - Math.abs(Estructura.CAMAS[y].ancho - num(med.fondo)))[0]].ancho; o.largo = 200; o.brazos = "ninguno"; }
   if (t === "poltrona") { o.largo = med.largo || 85; o.fondo = med.fondo || 85; }
   return o;
@@ -379,10 +441,12 @@ function paramsMotor(o){
 }
 function calcular(desdeHistorial){
   const t = OP.tipo;
+  if (TIPOS[t] && TIPOS[t].soloIA) { if (CLAVE) disenar(); else toast("Este tipo lo diseña la IA: conéctala primero."); return; }
   if (t !== "divanL" && t !== "sofaCama") {
     if (!(num(OP.largo) > 0) || !(num(OP.fondo) > 0)) { toast("Escribe el largo y el fondo."); return; }
   }
   const p = paramsMotor(OP);
+  DIS = null; errDis = ""; pensandoDis = false;
   RES = Estructura.calcular(p); RES.planos = Estructura.planos(RES); RES.p = p;
   RES.extra = complementos(OP, RES);
   paso = 3; pintar();
@@ -399,6 +463,8 @@ function complementos(o, r){
   if (t === "cama") { const cajas = (r.grupos.find(g => g.id === "base") || { cant: 2 }).cant; apoyos = cajas * 4; detalle = `${cajas} cajas de base × 4 esquinas`; }
   else if (t === "divanL") { apoyos = 10; detalle = "Sofá + diván del plano v7"; }
   else if (t === "sofaCama") { apoyos = 6; detalle = "Caja del sofá cama"; }
+  else if (t === "sofaL" || t === "sofaU") { const lados = t === "sofaU" ? 2 : 1, porLinea = 1 + Math.ceil(largo / 110), porLado = 1 + Math.ceil(Math.max(0, num(o.fondo) - 90) / 110);
+    apoyos = porLinea * 2 + lados * porLado * 2; detalle = `${porLinea * 2} en el tramo de atrás + ${lados * porLado * 2} en ${lados === 2 ? "los lados" : "el lado"}`; }
   else { const porLinea = 1 + Math.ceil(largo / 110); apoyos = porLinea * 2; detalle = `${porLinea} en el frente y ${porLinea} atrás`;
     if (t === "divan") { apoyos += num(o.divanLargo) > 170 ? 3 : 2; detalle += " + puntas del diván"; } }
   const alto = num(o.altoPata) || 5;
@@ -420,7 +486,7 @@ function complementos(o, r){
   let tela, gomaBE, guata;
   if (t === "cama") { const anC = num(o.fondo) + 5, alC = num(o.altoCabecero) || 120, per = 2 * (num(o.largo) + anC);
     tela = ((anC + 40) * (alC + 30)) / 14000 * 1.2 + per * (35 + 15) / 14000 * 1.15; gomaBE = (anC * alC) / 10000; guata = gomaBE + per * 0.5 / 100; }
-  else { const pu = t === "divanL" ? 4 : t === "sofaCama" ? 3 : t === "poltrona" ? 1 : num(o.puestos) || 1, nb = t === "divanL" || t === "sofaCama" ? 2 : r.nb || 0;
+  else { const pu = t === "sofaL" || t === "sofaU" ? Math.round(largo / 75) + (t === "sofaU" ? 2 : 1) * Math.max(1, Math.round((num(o.fondo) - 90) / 75)) : t === "divanL" ? 4 : t === "sofaCama" ? 3 : t === "poltrona" ? 1 : num(o.puestos) || 1, nb = t === "divanL" || t === "sofaCama" ? 2 : r.nb || 0;
     tela = 2 + pu * 3 + nb * 0.8 + (t === "divan" || t === "divanL" ? 4 : 0) - (t === "poltrona" ? 0.4 : 0);
     gomaBE = (r.grupos || []).filter(g => /brazo|espaldar/i.test(g.id)).reduce((s, g) => s + g.mdf.reduce((tt, m) => tt + m.c * m.an * m.al, 0) * g.cant, 0) / 10000 || pu * 0.8 + nb * 0.6;
     guata = tela * 1.4 * 0.45; }
@@ -471,13 +537,311 @@ function pintarResultado(){
     <div class="acc no-print"><button class="btn oro" type="button" id="b-print">Imprimir / PDF</button>${o.tipo !== "poltrona" ? `<a class="btn borde" href="planos.html#${o.tipo === "divanL" || o.tipo === "sofaCama" ? "tipo=" + o.tipo : hash}">Abrir en Planos</a>` : ""}<button class="btn borde" type="button" id="b-volver">Cambiar medidas</button><button class="btn suave" type="button" id="b-nueva">Nueva foto</button></div>`;
   $("b-print").addEventListener("click", () => { document.querySelectorAll("details.grupo").forEach(d => d.open = true); window.print(); });
   $("b-volver").addEventListener("click", () => { paso = 2; pintar(); setTimeout(() => { const c = document.querySelectorAll(".card")[CLAVE ? 0 : 1]; if (c) c.scrollIntoView({ behavior: "smooth" }); }, 50); });
-  $("b-nueva").addEventListener("click", () => { FOTO = MINI = ""; IA = OP = RES = null; paso = 1; pintar(); window.scrollTo(0, 0); });
+  $("b-nueva").addEventListener("click", reiniciar);
 }
+
+
+/* =====================================================================
+   IA: llamada genérica
+   ===================================================================== */
+async function llamarIA(content, maxTokens){
+  return MiIA.json(CLAVE, MODELO, content, Math.max(maxTokens * 2, 4000));
+}
+const imgIA = url => ({ type: "image", source: { type: "base64", media_type: "image/jpeg", data: url.split(",")[1] } });
+
+/* =====================================================================
+   Diseño de la estructura pieza por pieza (con la biblioteca del taller)
+   ===================================================================== */
+function textoMedidas(o){
+  const t = o.tipo;
+  if (t === "cama") return `Cama: ancho interior ${num(o.fondo)} cm, largo externo ${num(o.largo)} cm, alto del cabecero ${num(o.altoCabecero)} cm desde el piso, ${num(o.cantGavetas) || 0} gavetas.`;
+  if (t === "sofaL" || t === "sofaU") return `${TIPOS[t].n}: largo total (lado de atrás) ${num(o.largo)} cm, largo de ${t === "sofaU" ? "cada lado" : "el lado"} ${num(o.fondo)} cm${t === "sofaL" ? ` (esquina a la ${o.divanLado})` : ""}, fondo del asiento ${num(o.fondoAsiento) || 60} cm, espaldar ${num(o.altoEspaldar)} cm de alto${o.brazos !== "ninguno" ? `, brazos en las puntas (${num(o.anchoBrazo)} cm de ancho, ${num(o.altoBrazo)} cm de alto)` : ", sin brazos"}.`;
+  if (t === "divanL" || t === "sofaCama") return `${TIPOS[t].n}: usa las medidas que se ven en la foto (proporción estándar, asiento a 43 cm del piso).`;
+  return `${TIPOS[t].n}: largo total ${num(o.largo)} cm, fondo total ${num(o.fondo)} cm${t === "divan" ? `, diván de ${num(o.divanLargo)} cm de largo al lado ${o.divanLado}${o.baul ? " con baúl" : ""}` : ""}, ${t === "poltrona" ? 1 : num(o.puestos)} puesto(s), brazos: ${o.brazos} (ancho ${num(o.anchoBrazo)} cm, alto ${num(o.altoBrazo)} cm), espaldar ${num(o.altoEspaldar)} cm de alto.`;
+}
+async function disenar(){
+  if (pensandoDis) return;
+  if (OP.tipo !== "divanL" && OP.tipo !== "sofaCama" && (!(num(OP.largo) > 0) || !(num(OP.fondo) > 0))) { toast("Escribe el largo y el fondo."); return; }
+  pensandoDis = true; errDis = ""; DIS = null; paso = 3; pintar();
+  const ref = BIB.find(m => m.id === REF);
+  try {
+    const content = [];
+    if (ref) {
+      const fotos = (ref.fotos || []).slice(0, 4);
+      const datos = await Promise.all(fotos.map(f => db.collection("biblioteca").doc(ref.id).collection("fotos").doc(f.id).get().then(s => s.exists ? s.data().datos : "").catch(() => "")));
+      if (datos.some(Boolean)) { content.push({ type: "text", text: `FOTOS DE REFERENCIA: así construye el taller el modelo «${ref.nombre}» (${(TIPOS[ref.tipo] || {}).n || ref.tipo}).` }); datos.filter(Boolean).forEach(d => content.push(imgIA(d))); }
+      let t = `CÓMO LO ARMA EL TALLER (modelo «${ref.nombre}»):\n${ref.notas || "(sin notas)"}`;
+      if ((ref.aprendizajes || []).length) t += `\n\nCORRECCIONES QUE EL DUEÑO YA HIZO (respétalas siempre):\n- ${ref.aprendizajes.map(a => a.t).join("\n- ")}`;
+      if (ref.ejemplo) t += `\n\nEJEMPLO APROBADO de este modelo (mismo formato que debes devolver; adáptalo a las medidas nuevas):\n${String(ref.ejemplo).slice(0, 14000)}`;
+      content.push({ type: "text", text: t });
+    }
+    const gen = BIB.filter(m => m.id !== REF && m.tipo === "general");
+    const genFotos = gen.flatMap(m => (m.fotos || []).slice(0, 3).map(f => ({ m, f }))).slice(0, 3);
+    if (genFotos.length) {
+      const ds = await Promise.all(genFotos.map(({ m, f }) => db.collection("biblioteca").doc(m.id).collection("fotos").doc(f.id).get().then(x => x.exists ? x.data().datos : "").catch(() => "")));
+      if (ds.some(Boolean)) { content.push({ type: "text", text: "ASÍ SE HACEN LAS ESTRUCTURAS EN EL TALLER (referencia general de construcción; copia el método, no las medidas):" }); ds.filter(Boolean).forEach(x => content.push(imgIA(x))); }
+    }
+    const generales = gen.map(m => m.notas).filter(Boolean).join("\n");
+    if (generales) content.push({ type: "text", text: "REGLAS GENERALES DEL TALLER:\n" + generales.slice(0, 4000) });
+    if (FOTO) { content.push({ type: "text", text: "FOTO DEL MUEBLE NUEVO QUE HAY QUE FABRICAR:" }); content.push(imgIA(FOTO)); }
+    let pedido = `Eres el maestro carpintero de Muebles Ideal (Venezuela). Diseña la ESTRUCTURA de madera de este mueble pieza por pieza, como la arma el taller${ref ? " (sigue el método de las referencias)" : ""}.
+${textoMedidas(OP)}
+Apoyo en el piso: ${SOPORTES[OP.soporte]}${OP.soporte === "patas" ? ` de ${MAT_PATA[OP.matPata].toLowerCase()} de ${num(OP.altoPata)} cm` : OP.soporte === "deslizadores" ? ` de ${num(OP.altoPata)} cm` : ""}.
+Responde SOLO con un objeto JSON válido (sin texto antes ni después, sin comentarios) con esta forma:
+{"titulo":"...","seccion":"2,5x5",
+ "modulos":[{"nombre":"Base","cantidad":1,"posiciones":[[x,y,z]],
+   "piezas":[{"n":"Larguero frontal superior","mat":"liston","sec":"2,5x5","x":0,"y":0,"z":0,"dx":200,"dy":5,"dz":2.5,"c":1,"corte":"Recto","nota":""}]}],
+ "patas":{"cantidad":6,"alto":8,"tipo":"..."},
+ "resumen":{"altoTotal":85,"altoAsiento":43,"fondoAsiento":55,"anguloEspaldar":105,"anchoBrazo":15},
+ "materiales":[{"uso":"Marco principal","sec":"2,5×7,5 cm"},{"uso":"Travesaños","sec":"2,5×5 cm"}],
+ "pasos":["paso corto 1","..."],"notas":["..."]}
+Reglas:
+- Medidas en cm. Ejes vistos de frente: x a lo largo (izquierda→derecha), y hacia el fondo (0 = frente), z hacia arriba (0 = piso).
+- Cada pieza es una caja recta: x,y,z es su esquina más cercana al origen y dx,dy,dz su tamaño. Las piezas inclinadas o con corte a 45° se ponen con la caja que ocupan y el ángulo va en "corte".
+- "mat": "liston", "tabla", "mdf", "triplex", "pata" u "otro". El listón normal del taller es de 2,5×5 cm.
+- Usa un módulo por cada parte que se fabrica aparte (base, bastidor de asiento, brazo, espaldar, diván, esquina, cabecero…). Las coordenadas de las piezas son relativas al módulo; "posiciones" dice dónde va cada copia en el mueble (una por cada "cantidad"): [x,y,z] o [x,y,z,giro] con giro 0, 90, 180 o 270 grados sobre el piso (90 = el frente del módulo mira hacia la derecha del mueble). En sofás en L o U usa el giro para los módulos de los lados, o pon sus piezas directamente en su lugar.
+- Piezas inclinadas: "inc" = grados que la pieza se inclina hacia atrás (+y), girando sobre su arista inferior delantera. Un espaldar a 105° lleva "inc": 15. "incx" = inclinación hacia la derecha (+x), para espaldares de los lados de una L o U.
+- Método estándar si el taller no dice otra cosa: base = marco perimetral de listón de canto arriba y abajo con parales y travesaños cada 40–50 cm; bastidor de asiento en rejilla (marco + travesaños en ambos sentidos); espaldar = marco inclinado con parales verticales cada 30–40 cm y travesaño superior; brazos = marco de dos caras con parales; todo pensado para cortar con sierra (sin CNC, sin curvas).
+- Las patas van como piezas "pata" en el módulo de la base, por debajo (z negativo no: la base empieza a la altura de la pata).
+- No incluyas goma, tela ni cojines. Máximo 110 piezas en total. Usa "c" para piezas iguales en el mismo módulo solo si están en el mismo lugar; si están en lugares distintos, ponlas por separado.
+- "pasos": de 5 a 9 pasos de armado. "notas": hasta 4 detalles importantes para el taller. "resumen" y "materiales" son para la lámina técnica (secciones de listón por uso).`;
+    if (correccion.trim()) pedido += `\n\nCORRECCIÓN DEL DUEÑO sobre el diseño anterior (aplícala):\n${correccion.trim()}` + (DIS_PREV ? `\nDiseño anterior:\n${JSON.stringify(DIS_PREV).slice(0, 12000)}` : "");
+    content.push({ type: "text", text: pedido });
+    const d = Diseno.normalizar(await llamarIA(content, 16000));
+    if (!d.modulos.length) throw new Error("La IA no devolvió piezas. Intenta de nuevo.");
+    DIS = d; pensandoDis = false; pintar();
+    setTimeout(() => { const r = $("resultado"); if (r) r.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
+    guardarHistorial();
+  } catch (e) {
+    console.error(e); pensandoDis = false;
+    errDis = /Failed to fetch|NetworkError|Load failed/i.test(e.message) ? "No hay conexión con la IA. Revisa tu internet." : e.message;
+    pintar();
+  }
+}
+
+function pintarDiseno(){
+  const el = $("resultado");
+  if (pensandoDis) { el.innerHTML = `<div class="card"><h2>3 · Diseñando la estructura</h2><div class="pensando"><i></i>La IA está diseñando la estructura pieza por pieza${BIB.find(m => m.id === REF) ? ", con tu biblioteca del taller" : ""}… puede tardar hasta un minuto.</div></div>`; return; }
+  if (errDis) { el.innerHTML = `<div class="card"><h2>3 · Estructura</h2><p class="msg err">${esc(errDis)}</p><div class="acc" style="margin-top:12px"><button class="btn oro" type="button" id="b-reint">Intentar de nuevo</button><button class="btn borde" type="button" id="b-motor2">Usar el motor de Planos</button></div></div>`;
+    $("b-reint").addEventListener("click", disenar); $("b-motor2").addEventListener("click", () => { errDis = ""; calcular(); }); return; }
+  const d = DIS, dib = Diseno.dibujar(d), ct = Diseno.cortes(d), ex = complementos(Object.assign({}, OP, d.patas.cantidad ? { } : {}), { grupos: [], nb: OP.brazos === "ambos" ? 2 : OP.brazos === "ninguno" ? 0 : 1 });
+  const ref = BIB.find(m => m.id === REF);
+  const nP = d.modulos.reduce((s, m) => s + m.piezas.reduce((t, p) => t + p.c, 0) * m.cantidad, 0);
+  const patas = d.patas.cantidad || ex.apoyos;
+  const lista = ls => ls.map(c => `<tr><td>${esc(c.n)}<span class="sub">${esc(c.nota || "")}</span></td><td class="n">${Number.isInteger(c.c) ? c.c : fmt(c.c)} ${esc(c.u)}</td></tr>`).join("");
+  const matN = { liston: "Listón", tabla: "Tabla", mdf: "MDF", triplex: "Triplex", pata: "Pata", otro: "Otro" };
+  const exPatas = ex.patas.map(p => /^(Pata|Deslizador)/.test(p.n) ? Object.assign({}, p, { c: patas, n: d.patas.tipo && OP.soporte === "patas" ? `Pata ${d.patas.tipo}${d.patas.alto ? " de " + fmt(d.patas.alto) + " cm" : ""}` : p.n }) : /placa|regatón|Taco|Deslizador bajo/i.test(p.n) ? Object.assign({}, p, { c: patas }) : /Tornillo 1/.test(p.n) ? Object.assign({}, p, { c: patas * 4 }) : p);
+  el.innerHTML = `
+    <div class="card"><h2>3 · Estructura diseñada <span class="der">${new Date().toLocaleDateString("es-VE")}</span></h2>
+      <h3 style="font-size:1.2rem;margin-bottom:4px">${esc(d.titulo)}</h3>
+      <p class="ayuda">${ref ? `Siguiendo tu modelo «${esc(ref.nombre)}» de la biblioteca.` : "Sin modelo de referencia: agrega fotos a la Biblioteca para que copie tu forma de armar."}</p>
+      <div class="kpis">
+        <div class="kpi"><span>Medida total</span><b>${fmt(dib.medidas.largo)} × ${fmt(dib.medidas.fondo)}</b></div>
+        <div class="kpi"><span>Alto</span><b>${fmt(dib.medidas.alto)} cm</b></div>
+        <div class="kpi"><span>Piezas</span><b>${nP}</b></div>
+        <div class="kpi"><span>Listones ${esc(d.seccion)}</span><b>${ct.barras.length} de ${fmt(ct.largoListon / 100)} m</b></div>
+      </div>
+      <div class="unid no-print" role="group" aria-label="Unidades"><button type="button" data-uni="cm" aria-pressed="${Diseno.unidad() === "cm"}">Centímetros</button><button type="button" data-uni="in" aria-pressed="${Diseno.unidad() === "in"}">Pulgadas</button></div>
+      <div class="lamina" id="lamina">${Diseno.lamina(d, dib, ct, { fecha: new Date().toLocaleDateString("es-VE") })}</div>
+      <div class="acc no-print" style="margin-top:12px"><button class="btn oro" type="button" id="b-png">Descargar lámina (imagen)</button><button class="btn borde" type="button" id="b-print2">Imprimir / PDF</button></div>
+    </div>
+    <div class="card"><h2>Partes del mueble</h2>
+      ${d.modulos.map((m, i) => `<details class="grupo"${i === 0 ? " open" : ""}><summary>${esc(m.nombre)} <em>× ${m.cantidad}</em> <small>${m.piezas.length} pieza${m.piezas.length === 1 ? "" : "s"}</small></summary>
+        <div class="dib modulo">${dib.modulos[i]}</div>
+        <div class="wrap-t"><table class="t"><thead><tr><th>Pieza</th><th style="text-align:center">Cant.</th><th style="text-align:right">Medida</th><th>Corte</th></tr></thead><tbody>
+        ${m.piezas.map(p => { const dm = [p.dx, p.dy, p.dz].sort((a, b) => b - a); return `<tr><td>${esc(p.n)}<span class="sub">${matN[p.mat]}${p.mat === "liston" && p.sec ? " " + esc(p.sec) : ""}${p.nota ? " · " + esc(p.nota) : ""}</span></td><td class="c">${p.c * m.cantidad}${m.cantidad > 1 ? `<span class="sub">${p.c} c/u</span>` : ""}</td><td class="n">${p.mat === "liston" ? fmt(dm[0]) + " cm" : p.mat === "pata" ? fmt(p.dz) + " cm" : fmt(dm[0]) + " × " + fmt(dm[1])}</td><td>${esc(p.corte)}</td></tr>`; }).join("")}
+        </tbody></table></div></details>`).join("")}
+    </div>
+    <div class="card"><h2>Cómo cortar los listones <span class="der">${ct.barras.length} de ${fmt(ct.largoListon)} cm</span></h2>
+      <div class="barras">${ct.barras.map((b, i) => `<div class="barra-l" title="Listón ${i + 1}">${b.cortes.map(l => `<span style="width:${l / Math.max(ct.largoListon, b.usado) * 100}%">${fmt(l)}</span>`).join("")}<i></i></div>`).join("")}</div>
+      <p class="ayuda" style="margin:10px 0 0">Cada barra es un listón; se corta de izquierda a derecha y lo rayado sobra.</p>
+    </div>
+    <div class="card"><h2>Materiales aproximados</h2>
+      <div class="wrap-t"><table class="t"><thead><tr><th>Material</th><th style="text-align:right">Cantidad</th></tr></thead><tbody>
+        <tr class="sec"><td colspan="2">Estructura</td></tr>${lista(ct.compra)}
+        <tr class="sec"><td colspan="2">${esc(SOPORTES[OP.soporte])}</td></tr>${lista(exPatas)}
+        <tr class="sec"><td colspan="2">Tapicería (estimado)</td></tr>${lista(ex.tapiceria)}
+      </tbody></table></div>
+    </div>
+    ${d.pasos.length || d.notas.length ? `<div class="card"><h2>Cómo se arma</h2>${d.pasos.length ? `<ol class="pasos-l">${d.pasos.map(p => `<li>${esc(p)}</li>`).join("")}</ol>` : ""}${d.notas.length ? `<ul class="notas-ia" style="margin-top:10px">${d.notas.map(n => `<li>${esc(n)}</li>`).join("")}</ul>` : ""}</div>` : ""}
+    <div class="card no-print"><h2>Enséñale a la IA</h2>
+      <p class="ayuda">¿Algo no es como lo hacen en tu taller? Escríbelo y la IA vuelve a diseñar. Si queda bien, guárdalo como ejemplo y la próxima vez lo hará así.</p>
+      <label class="f">Corrección<textarea id="corr" rows="3" placeholder="Ej.: la base lleva 3 travesaños, las cartelas son de 12 cm, el espaldar va atornillado por fuera del brazo…">${esc(correccion)}</textarea></label>
+      <div class="acc" style="margin-top:10px"><button class="btn suave" type="button" id="b-corr">Corregir y volver a diseñar</button><button class="btn oro" type="button" id="b-ej">Guardar como ejemplo</button></div>
+      <div id="ej-zona"></div>
+    </div>
+    <div class="acc no-print"><button class="btn oro" type="button" id="b-print">Imprimir / PDF</button>${TIPOS[OP.tipo] && TIPOS[OP.tipo].soloIA ? "" : `<button class="btn borde" type="button" id="b-motor">Despiece rápido (motor)</button>`}<button class="btn borde" type="button" id="b-volver">Cambiar medidas</button><button class="btn suave" type="button" id="b-nueva">Nueva foto</button></div>`;
+  $("b-print").addEventListener("click", () => { document.querySelectorAll("details.grupo").forEach(x => x.open = true); window.print(); });
+  $("b-print2").addEventListener("click", () => { document.querySelectorAll("details.grupo").forEach(x => x.open = true); window.print(); });
+  document.querySelectorAll("[data-uni]").forEach(b => b.addEventListener("click", () => { Diseno.unidad(b.dataset.uni); try { localStorage.setItem("mi-unidad", b.dataset.uni); } catch (e) {} const y = window.scrollY; pintarDiseno(); window.scrollTo(0, y); }));
+  $("b-png").addEventListener("click", async () => {
+    const b = $("b-png"); b.disabled = true; b.textContent = "Preparando imagen…";
+    try { const blob = await Diseno.aPNG($("lamina").innerHTML, 2), nombre = (d.titulo || "estructura").replace(/[^\wáéíóúñÁÉÍÓÚÑ -]+/g, "").trim().replace(/\s+/g, "-") + ".png", file = new File([blob], nombre, { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file], title: d.titulo }).catch(() => {});
+      else { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nombre; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 30000); } }
+    catch (e) { console.error(e); toast("No se pudo crear la imagen. Usa Imprimir / PDF."); }
+    b.disabled = false; b.textContent = "Descargar lámina (imagen)";
+  });
+  const bm = $("b-motor"); if (bm) bm.addEventListener("click", () => { DIS = null; calcular(); });
+  $("b-volver").addEventListener("click", () => { paso = 2; DIS = null; pintar(); });
+  $("b-nueva").addEventListener("click", () => { reiniciar(); });
+  $("corr").addEventListener("input", e => correccion = e.target.value);
+  $("b-corr").addEventListener("click", () => { if (!correccion.trim()) { $("corr").focus(); toast("Escribe qué hay que corregir."); return; } DIS_PREV = DIS; disenar(); });
+  $("b-ej").addEventListener("click", elegirModeloEjemplo);
+}
+
+/* Guardar el diseño como ejemplo aprobado de un modelo (así aprende) */
+function elegirModeloEjemplo(){
+  const z = $("ej-zona"), ref = BIB.find(m => m.id === REF);
+  z.innerHTML = `<div class="sub-card"><p class="f" style="margin:0 0 8px">¿De qué modelo es ejemplo?</p>
+    <div class="chips">${BIB.filter(m => m.tipo !== "general").map(m => `<button type="button" data-ej="${m.id}" aria-pressed="${m.id === REF}">${esc(m.nombre)}</button>`).join("")}<button type="button" data-ej="__nuevo">+ Modelo nuevo</button></div>
+    <label class="f" id="ej-nom-l" style="margin-top:10px" ${ref ? "hidden" : ""}>Nombre del modelo nuevo<input id="ej-nom" placeholder="Ej.: Sofá Grafito 3 puestos" value="${ref ? "" : esc(IA && IA.descripcion ? IA.descripcion.split(",")[0] : "")}"></label>
+    <button class="btn oro ancho" type="button" id="ej-ok" style="margin-top:10px">Guardar ejemplo</button></div>`;
+  let sel = ref ? ref.id : "__nuevo";
+  z.querySelectorAll("[data-ej]").forEach(b => b.addEventListener("click", () => { sel = b.dataset.ej; z.querySelectorAll("[data-ej]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); $("ej-nom-l").hidden = sel !== "__nuevo"; }));
+  if (!ref) z.querySelector('[data-ej="__nuevo"]').setAttribute("aria-pressed", "true");
+  $("ej-ok").addEventListener("click", async () => {
+    const b = $("ej-ok"); b.disabled = true; b.textContent = "Guardando…";
+    try {
+      let m = BIB.find(x => x.id === sel);
+      if (!m) { const nom = ($("ej-nom").value || "").trim(); if (!nom) { b.disabled = false; b.textContent = "Guardar ejemplo"; $("ej-nom").focus(); return; }
+        m = { id: nid(), nombre: nom, tipo: OP.tipo, notas: "", aprendizajes: [], fotos: [], medidas: { largo: num(OP.largo), fondo: num(OP.fondo) } }; }
+      const cambios = { ejemplo: JSON.stringify(DIS), actualizado: FV.serverTimestamp() };
+      if (correccion.trim()) { m.aprendizajes = [...(m.aprendizajes || []), { t: correccion.trim().slice(0, 400), fecha: Date.now() }].slice(-20); cambios.aprendizajes = m.aprendizajes; }
+      const ref = db.collection("biblioteca").doc(m.id);
+      if (!BIB.includes(m)) await ref.set({ nombre: m.nombre, tipo: m.tipo, notas: "", aprendizajes: m.aprendizajes, fotos: [], medidas: m.medidas, portada: MINI || "", creado: FV.serverTimestamp() });
+      /* La foto del mueble también queda como referencia del modelo */
+      if (FOTO && (m.fotos || []).length < MAX_FOTOS) { const f = await guardarFotoModelo(m, FOTO, "despiece"); cambios.fotos = m.fotos; if (!m.portada) cambios.portada = f.mini; }
+      await ref.set(cambios, { merge: true });
+      Object.assign(m, cambios, { ejemplo: cambios.ejemplo });
+      if (!BIB.includes(m)) BIB.unshift(m);
+      REF = m.id; correccion = ""; toast(`Guardado como ejemplo de «${m.nombre}». La IA lo usará la próxima vez ✓`); pintar();
+    } catch (e) { console.error(e); b.disabled = false; b.textContent = "Guardar ejemplo"; toast("No se pudo guardar. Revisa las reglas de Firebase (biblioteca)."); }
+  });
+}
+
+/* =====================================================================
+   Biblioteca del taller
+   ===================================================================== */
+const MAX_FOTOS = 20;
+const nid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+async function guardarFotoModelo(m, dataURL, origen){
+  const im = await cargarImg(dataURL);
+  const datos = aJPG(im, 1100, .8), mini = aJPG(im, 240, .7), fid = nid();
+  await db.collection("biblioteca").doc(m.id).collection("fotos").doc(fid).set({ datos, origen: origen || "foto" });
+  const f = { id: fid, mini, origen: origen || "foto" };
+  m.fotos = [...(m.fotos || []), f];
+  return f;
+}
+const cargarImg = url => new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = url; });
+/* Saca n cuadros repartidos a lo largo del video */
+function cuadrosVideo(file, n){
+  return new Promise((ok, no) => {
+    const v = document.createElement("video"), url = URL.createObjectURL(file), out = [];
+    v.muted = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.preload = "auto"; v.src = url;
+    const fin = err => { URL.revokeObjectURL(url); err ? no(err) : ok(out); };
+    const t0 = setTimeout(() => fin(out.length ? null : new Error("No se pudo leer el video.")), 45000);
+    v.addEventListener("error", () => { clearTimeout(t0); fin(new Error("Este video no se puede abrir aquí. Prueba con uno grabado con la cámara del teléfono.")); });
+    v.addEventListener("loadeddata", async () => {
+      const dur = v.duration && isFinite(v.duration) ? v.duration : 0;
+      if (!dur) { clearTimeout(t0); return fin(new Error("No se pudo leer la duración del video.")); }
+      for (let i = 0; i < n; i++) {
+        await new Promise(r => { const h = () => { v.removeEventListener("seeked", h); r(); }; v.addEventListener("seeked", h); v.currentTime = Math.min(dur - 0.05, dur * (i + 0.5) / n); setTimeout(r, 4000); });
+        const k = Math.min(1, 1100 / Math.max(v.videoWidth, v.videoHeight)), c = document.createElement("canvas");
+        c.width = Math.round(v.videoWidth * k); c.height = Math.round(v.videoHeight * k);
+        c.getContext("2d").drawImage(v, 0, 0, c.width, c.height); out.push(c.toDataURL("image/jpeg", .8));
+      }
+      clearTimeout(t0); fin();
+    }, { once: true });
+  });
+}
+
+function pintarBiblioteca(){
+  if (EDIT) return pintarEditorModelo();
+  const ls = BIB.slice().sort((a, b) => (a.tipo === "general" ? -1 : 0) - (b.tipo === "general" ? -1 : 0) || String(a.nombre).localeCompare(String(b.nombre), "es"));
+  $("contenido").innerHTML = `<div class="card"><h2>Biblioteca del taller <span class="der">${BIB.length} modelo${BIB.length === 1 ? "" : "s"}</span></h2>
+      <p class="ayuda">Sube fotos y videos de cómo armas cada modelo y escribe tus notas. La IA los mira antes de diseñar, para hacerlo como en tu taller. En «Reglas generales» anota lo que aplica a todo (listón, tornillos, cartelas…).</p>
+      <div class="acc"><button class="btn oro" type="button" id="m-nuevo">+ Nuevo modelo</button>${BIB.some(m => m.tipo === "general") ? "" : `<button class="btn suave" type="button" id="m-gen">+ Reglas generales del taller</button>`}</div></div>
+    ${ls.length ? `<div class="modelos">${ls.map(m => `<button type="button" class="modelo" data-mod="${m.id}">
+        <span class="mp" style="${m.portada ? `background-image:url('${m.portada}')` : ""}">${m.portada ? "" : m.tipo === "general" ? "📋" : "🛋"}</span>
+        <span class="mt"><b>${esc(m.nombre)}</b><small>${m.tipo === "general" ? "Aplica a todos los modelos" : esc((TIPOS[m.tipo] || {}).n || "")}</small>
+        <small>${(m.fotos || []).length} foto${(m.fotos || []).length === 1 ? "" : "s"}${m.ejemplo ? " · ejemplo aprobado ✓" : ""}${(m.aprendizajes || []).length ? ` · ${m.aprendizajes.length} corrección${m.aprendizajes.length === 1 ? "" : "es"}` : ""}</small></span></button>`).join("")}</div>`
+      : `<p class="vacio">Todavía no hay modelos. Empieza con tu sofá más vendido: fotos de la estructura desnuda, de cada parte y un video del armado.</p>`}`;
+  $("m-nuevo").addEventListener("click", () => { EDIT = { id: "", nombre: "", tipo: "recto", notas: "", aprendizajes: [], fotos: [], medidas: {} }; pintar(); });
+  const g = $("m-gen"); if (g) g.addEventListener("click", () => { EDIT = { id: "", nombre: "Reglas generales del taller", tipo: "general", notas: "Listón de 2,5×5 cm en toda la estructura.\nCartelas a 45° de 10 cm en las esquinas.\nTornillo drywall de 2\" y cola blanca en todas las uniones.", aprendizajes: [], fotos: [], medidas: {} }; pintar(); });
+  document.querySelectorAll("[data-mod]").forEach(b => b.addEventListener("click", () => { EDIT = JSON.parse(JSON.stringify(BIB.find(m => m.id === b.dataset.mod))); pintar(); window.scrollTo(0, 0); }));
+}
+function pintarEditorModelo(){
+  const m = EDIT, gen = m.tipo === "general";
+  $("contenido").innerHTML = `<div class="card"><h2>${m.id ? "Editar modelo" : "Nuevo modelo"}</h2>
+      <label class="f">Nombre<input id="m-nom" value="${esc(m.nombre)}" placeholder="Ej.: Sofá Grafito 3 puestos" maxlength="60"></label>
+      ${gen ? "" : `<div class="grupo-op"><span>Tipo</span><div class="chips">${Object.entries(TIPOS).map(([k, t]) => `<button type="button" data-mt="${k}" aria-pressed="${m.tipo === k}">${esc(t.n)}</button>`).join("")}</div></div>`}
+      <label class="f" style="margin-top:12px">${gen ? "Reglas que aplican a todos los muebles" : "Cómo lo armamos"} <small>listón, uniones, cartelas, cuántos travesaños, cómo va el espaldar, trucos…</small>
+        <textarea id="m-notas" rows="7" placeholder="Ej.: Base de un cajón con 2 marcos de listón de canto, parales cada 60 cm y cartelas de 10 cm a 45°. Bastidor de 60×60 encinchado. Brazo de dos caras con forro de MDF 4 mm…">${esc(m.notas)}</textarea></label>
+      ${(m.aprendizajes || []).length ? `<div class="grupo-op"><span>Correcciones que ya aprendió</span><ul class="aprend">${m.aprendizajes.map((a, i) => `<li>${esc(a.t)}<button type="button" data-qa="${i}" aria-label="Quitar">×</button></li>`).join("")}</ul></div>` : ""}
+      ${m.ejemplo ? `<p class="msg ok">Tiene un ejemplo aprobado: la IA lo usa como base para este modelo. <button type="button" class="link" id="m-qej">Quitar ejemplo</button></p>` : ""}
+    </div>
+    ${`<div class="card"><h2>Fotos y videos <span class="der">${(m.fotos || []).length}/${MAX_FOTOS}</span></h2>
+      <p class="ayuda">${gen ? "Fotos o láminas que muestren cómo se hacen las estructuras en tu taller (por ejemplo, una lámina de sofá en U de listón). La IA las mira en todos los diseños." : "Fotos de la estructura sin tapizar, de cada parte (base, brazo, espaldar) y del mueble terminado."} Del video saco 8 cuadros automáticamente. Las primeras 4 fotos son las que más mira la IA: arrástralas al principio con ↑.</p>
+      <div class="galeria">${(m.fotos || []).map((f, i) => `<div class="gf"><img src="${f.mini}" alt=""><span>${f.origen === "video" ? "🎬" : f.origen === "despiece" ? "📐" : ""}</span>
+        <div class="gf-acc">${i ? `<button type="button" data-sube="${i}" aria-label="Subir">↑</button>` : ""}<button type="button" data-qf="${i}" aria-label="Quitar">×</button></div></div>`).join("")}</div>
+      ${subiendo ? `<div class="pensando" style="margin-top:12px"><i></i>${esc(subiendo)}</div>` : `<div class="acc" style="margin-top:12px">
+        <label class="btn suave">📷 Agregar fotos<input type="file" accept="image/*" multiple id="m-fotos" hidden></label>
+        <label class="btn suave">🎬 Agregar video<input type="file" accept="video/*" id="m-video" hidden></label></div>`}
+    </div>`}
+    <div class="acc"><button class="btn oro" type="button" id="m-ok">Guardar</button><button class="btn borde" type="button" id="m-x">Volver</button>${m.id ? `<button class="btn peligro" type="button" id="m-del">Borrar modelo</button>` : ""}</div>`;
+  const leer = () => { m.nombre = $("m-nom").value.trim(); m.notas = $("m-notas").value; };
+  document.querySelectorAll("[data-mt]").forEach(b => b.addEventListener("click", () => { leer(); m.tipo = b.dataset.mt; pintarEditorModelo(); }));
+  document.querySelectorAll("[data-qa]").forEach(b => b.addEventListener("click", () => { leer(); m.aprendizajes.splice(+b.dataset.qa, 1); pintarEditorModelo(); }));
+  const qe = $("m-qej"); if (qe) qe.addEventListener("click", () => { leer(); m.ejemplo = ""; pintarEditorModelo(); });
+  document.querySelectorAll("[data-sube]").forEach(b => b.addEventListener("click", () => { leer(); const i = +b.dataset.sube, f = m.fotos.splice(i, 1)[0]; m.fotos.splice(i - 1, 0, f); pintarEditorModelo(); }));
+  document.querySelectorAll("[data-qf]").forEach(b => b.addEventListener("click", async () => { leer(); const f = m.fotos.splice(+b.dataset.qf, 1)[0];
+    if (m.id && f) db.collection("biblioteca").doc(m.id).collection("fotos").doc(f.id).delete().catch(e => console.warn(e)); pintarEditorModelo(); }));
+  const asegurar = async () => { leer(); if (!m.nombre) m.nombre = "Modelo sin nombre"; if (!m.id) { m.id = nid(); await db.collection("biblioteca").doc(m.id).set({ nombre: m.nombre, tipo: m.tipo, notas: m.notas, aprendizajes: [], fotos: [], medidas: m.medidas || {}, creado: FV.serverTimestamp() }); } };
+  const subir = async (urls, origen) => {
+    for (const u of urls) { if ((m.fotos || []).length >= MAX_FOTOS) { toast(`Máximo ${MAX_FOTOS} fotos por modelo.`); break; } await guardarFotoModelo(m, u, origen); }
+    await db.collection("biblioteca").doc(m.id).set({ fotos: m.fotos, portada: m.fotos[0] ? m.fotos[0].mini : "", actualizado: FV.serverTimestamp() }, { merge: true });
+    m.portada = m.fotos[0] ? m.fotos[0].mini : ""; sincronizarBIB(m);
+  };
+  const mf = $("m-fotos"); if (mf) mf.addEventListener("change", async e => {
+    const files = [...e.target.files]; if (!files.length) return;
+    try { await asegurar(); subiendo = `Guardando ${files.length} foto${files.length === 1 ? "" : "s"}…`; pintarEditorModelo();
+      const urls = []; for (const f of files) { const im = await leerImagen(f); urls.push(aJPG(im, 1100, .8)); }
+      await subir(urls, "foto"); }
+    catch (err) { console.error(err); toast("No se pudieron guardar las fotos."); }
+    subiendo = ""; pintarEditorModelo();
+  });
+  const mv = $("m-video"); if (mv) mv.addEventListener("change", async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try { await asegurar(); subiendo = "Sacando 8 cuadros del video…"; pintarEditorModelo();
+      const cuadros = await cuadrosVideo(f, 8); subiendo = "Guardando los cuadros…"; pintarEditorModelo();
+      await subir(cuadros, "video"); toast(`Listo: ${cuadros.length} cuadros del video guardados ✓`); }
+    catch (err) { console.error(err); toast(err.message || "No se pudo leer el video."); }
+    subiendo = ""; pintarEditorModelo();
+  });
+  $("m-ok").addEventListener("click", async () => {
+    leer(); if (!m.nombre) { $("m-nom").focus(); toast("Ponle un nombre al modelo."); return; }
+    const b = $("m-ok"); b.disabled = true; b.textContent = "Guardando…";
+    try { if (!m.id) m.id = nid();
+      await db.collection("biblioteca").doc(m.id).set({ nombre: m.nombre, tipo: m.tipo, notas: m.notas, aprendizajes: m.aprendizajes || [], fotos: m.fotos || [], portada: (m.fotos || [])[0] ? m.fotos[0].mini : "", ejemplo: m.ejemplo || "", medidas: m.medidas || {}, actualizado: FV.serverTimestamp() }, { merge: true });
+      sincronizarBIB(m); EDIT = null; toast("Modelo guardado ✓"); pintar(); }
+    catch (e) { console.error(e); b.disabled = false; b.textContent = "Guardar"; toast("No se pudo guardar. Revisa las reglas de Firebase (biblioteca)."); }
+  });
+  $("m-x").addEventListener("click", () => { EDIT = null; pintar(); });
+  const del = $("m-del"); if (del) del.addEventListener("click", async () => {
+    if (del.dataset.ok !== "1") { del.dataset.ok = "1"; del.textContent = "¿Seguro? Toca otra vez"; return; }
+    try { await Promise.all((m.fotos || []).map(f => db.collection("biblioteca").doc(m.id).collection("fotos").doc(f.id).delete().catch(() => {})));
+      await db.collection("biblioteca").doc(m.id).delete(); BIB = BIB.filter(x => x.id !== m.id); if (REF === m.id) REF = ""; EDIT = null; toast("Modelo borrado."); pintar(); }
+    catch (e) { console.error(e); toast("No se pudo borrar."); }
+  });
+}
+function sincronizarBIB(m){ const i = BIB.findIndex(x => x.id === m.id), copia = JSON.parse(JSON.stringify(m)); if (i >= 0) BIB[i] = copia; else BIB.unshift(copia); }
+function reiniciar(){ FOTO = MINI = ""; IA = OP = RES = DIS = DIS_PREV = null; REF = ""; correccion = ""; errDis = ""; paso = 1; errorIA = ""; pintar(); window.scrollTo(0, 0); }
 
 /* ---------- Guardar en el historial (con una miniatura de la foto) ---------- */
 async function guardarHistorial(){
   try {
-    const d = { fecha: FV.serverTimestamp(), por: YO, mini: MINI || "", ia: IA || null, op: OP, nombre: IA && IA.descripcion ? IA.descripcion : TIPOS[OP.tipo].n };
+    const d = { fecha: FV.serverTimestamp(), por: YO, mini: MINI || "", ia: IA || null, op: OP, ref: REF || "", dis: DIS ? JSON.stringify(DIS).slice(0, 600000) : "", nombre: DIS ? DIS.titulo : IA && IA.descripcion ? IA.descripcion : TIPOS[OP.tipo].n };
     const ref = await db.collection("despieces").add(d);
     HIST.unshift(Object.assign({ id: ref.id }, d, { fecha: { seconds: Date.now() / 1000 } })); HIST = HIST.slice(0, 12);
   } catch (e) { console.warn("historial", e); }
@@ -488,14 +852,11 @@ async function guardarClave(){
   const k = ($("k-in").value || "").trim(), mod = $("k-mod") ? $("k-mod").value.trim() || MODELO_DEF : MODELO, m = $("k-msg"), b = $("k-ok");
   const clave = k || CLAVE;
   const msg = (t, c) => { m.textContent = t; m.className = "msg " + c; m.hidden = false; };
-  if (!clave || clave.length < 20) return msg("Pega la clave completa (empieza por sk-ant-).", "err");
+  if (!clave || clave.length < 20) return msg("Pega la clave completa (empieza por AIza).", "err");
   b.disabled = true; b.textContent = "Probando…";
   try {
-    const r = await fetch("https://api.anthropic.com/v1/messages", { method: "POST",
-      headers: { "content-type": "application/json", "x-api-key": clave, "anthropic-version": "2023-06-01", "anthropic-dangerous-direct-browser-access": "true" },
-      body: JSON.stringify({ model: mod, max_tokens: 5, messages: [{ role: "user", content: "Responde: ok" }] }) });
-    if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(r.status === 401 ? "La clave no es válida." : r.status === 404 ? `El modelo «${mod}» no existe.` : (j.error && j.error.message) || "Error " + r.status); }
-    await db.collection("ia").doc("clave").set({ clave, modelo: mod, por: YO, fecha: FV.serverTimestamp() });
+    await MiIA.probar(clave, mod);
+    await db.collection("ia").doc("clave").set({ clave, modelo: mod, proveedor: "gemini", por: YO, fecha: FV.serverTimestamp() });
     CLAVE = clave; MODELO = mod; toast("IA conectada ✓"); pintar();
   } catch (e) { console.error(e); b.disabled = false; b.textContent = "Guardar y probar"; msg(/fetch/i.test(e.message) ? "No hay conexión. Revisa tu internet." : e.message, "err"); }
 }
