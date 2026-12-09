@@ -126,6 +126,11 @@ table.ed input[type=text], table.ed input[type=number] { padding: 7px 8px; }
 .ce-acc { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 4px; }
 .ce-acc .btn { min-height: 40px; }
 .ce-conf { display: inline-flex; flex-wrap: wrap; gap: 6px; align-items: center; font-weight: 700; color: var(--bad); }
+
+.ia-fila { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 12px 14px; margin-bottom: 4px; border-radius: 12px; background: linear-gradient(135deg, rgba(232,87,30,.08), rgba(176,138,85,.10)); border: 1px dashed rgba(176,138,85,.55); }
+.ia-fila .ayuda { flex: 1 1 260px; margin: 0; }
+.ia-btn { background: linear-gradient(135deg, #e8571e, #b08a55); color: #fff; border: 0; font-weight: 600; }
+.ia-btn:disabled { opacity: .7; }
 </style>
 <link rel="stylesheet" href="tema.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -413,6 +418,52 @@ function pintarProductos(){
   el.querySelectorAll(".prod").forEach(b => b.addEventListener("click", () => editarProducto(PRODUCTOS.find(p => p.id === b.dataset.id))));
 }
 
+/* ===== IA: nombre de ciudad, descripción, características y ficha desde la foto ===== */
+let IA_K = null;
+async function claveIA(){
+  if (IA_K) return IA_K;
+  if (!window.MiIA) throw new Error("Falta subir gemini.js al panel.");
+  const d = await db.collection("ia").doc("clave").get();
+  IA_K = d.exists ? MiIA.deDoc(d.data()) : null;
+  if (!IA_K) throw new Error("La IA no está conectada. Pon la clave de Gemini en Despiece IA o en MISTUDIO → Ajustes.");
+  return IA_K;
+}
+async function fotoBase64(src){
+  const img = await new Promise((ok, mal) => { const i = new Image(); i.crossOrigin = "anonymous"; i.onload = () => ok(i); i.onerror = () => mal(new Error("No pude abrir la foto para mandársela a la IA.")); i.src = resolverImg(src); });
+  const lado = 1024, k = Math.min(1, lado / Math.max(img.naturalWidth, img.naturalHeight));
+  const c = document.createElement("canvas"); c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL("image/jpeg", .85).split(",")[1];
+}
+async function generarConIA(x, foto){
+  const k = await claveIA();
+  const datos = await fotoBase64(foto);
+  const lineas = (CONFIG && CONFIG.lineas) || {};
+  const usados = PRODUCTOS.filter(p => p.id !== x.id).map(p => p.nombre).filter(Boolean);
+  const ejemplos = PRODUCTOS.filter(p => p.id !== x.id && tipoCat(p.cat) === tipoCat(x.cat) && p.desc && p.ficha && (p.ficha.feat || []).length).slice(0, 3)
+    .map(p => `- ${p.nombre}: "${p.desc}" | Características: ${(p.ficha.feat || []).slice(0, 3).join(" / ")}`).join("\n");
+  const tipo = tipoCat(x.cat);
+  const fichaPide = tipo === "camas" ? `"ficha": {"cabecero": "...", "base": "...", "patas": "..."}` : tipo === "sofas" ? `"ficha": {"asiento": "ej. 3 puestos + chaise"}` : `"ficha": {"medidas": "...", "material": "...", "acabado": "..."}`;
+  const prompt = `Eres quien escribe el catálogo de Muebles Ideal, fábrica venezolana (Mariara, Carabobo) de camas tapizadas y sofás hechos a la medida.
+Mira la foto de este mueble nuevo y escribe sus textos para la página.
+
+Categoría elegida: ${catNombre(x.cat)} (${tipo}). Categorías posibles: ${categorias().map(c => c.id + " = " + c.nombre).join(", ")}.
+${tipo === "camas" ? `Líneas de camas: ${Object.entries(lineas).map(([id, l]) => `${id} = ${l.nombre}${l.desc ? " (" + l.desc + ")" : ""}`).join("; ")}.` : ""}
+Nombres que YA existen y NO puedes repetir (ni la ciudad): ${usados.join(", ") || "ninguno"}.
+${ejemplos ? `Así escribimos (copia el estilo y el largo):\n${ejemplos}` : ""}
+
+Reglas:
+- "nombre": la palabra del tipo + el nombre de una ciudad del mundo elegante y fácil de pronunciar en español (ej. "Cama Lisboa", "Sofá Viena"). Nunca una ciudad ya usada.
+- "desc": 1 o 2 frases cortas (máx. 140 caracteres) que describan lo que se ve: forma del cabecero o respaldo, costuras, patas, estilo. Español de Venezuela, sin exagerar.
+- "feat": 3 características distintas, de 4 a 9 palabras cada una, sin punto final.
+- ${fichaPide}: describe solo lo que se ve en la foto; si no se ve, pon "A elección del cliente" o déjalo vacío.
+- "cat": la categoría que mejor corresponde (usa el id). ${tipo === "camas" ? `"linea": la línea que mejor corresponde (usa el id).` : ""}
+- No inventes precios, medidas exactas ni materiales que no se ven. No menciones colores de tela (el cliente los elige).
+Responde SOLO con JSON: {"nombre": "...", "desc": "...", "feat": ["...", "...", "..."], ${fichaPide}, "cat": "..."${tipo === "camas" ? ', "linea": "..."' : ""}}`;
+  const o = await MiIA.json(k.clave, k.modelo, [{ type: "image", source: { data: datos, media_type: "image/jpeg" } }, { type: "text", text: prompt }], 3000);
+  if (o.nombre && usados.some(n => n.toLowerCase() === String(o.nombre).toLowerCase())) o.nombre += " II";
+  return o;
+}
 function editarProducto(p){
   const nuevo = !p;
   const x = JSON.parse(JSON.stringify(p || { nombre: "", cat: "camas", linea: "esencial", desc: "", tag: "", destacado: false, activo: true, precio: "", orden: PRODUCTOS.length + 1, img: "", ficha: { feat: [] }, fab: null, materiales: {} }));
@@ -434,6 +485,8 @@ function editarProducto(p){
         <button class="btn borde mini" type="button" data-cerrar>Cancelar</button><button class="btn oro" type="button" id="e-guardar">GUARDAR</button></header>
       <div class="form">
         <div class="bloque"><h3>General</h3>
+          <div class="ia-fila">${fotos().length ? `<button type="button" class="btn ia-btn" id="e-ia">✨ Generar con IA</button><span class="ayuda">La IA mira la foto principal y escribe el <b>nombre</b> (de una ciudad), la <b>descripción</b>, las <b>características</b> y la <b>ficha técnica</b>. Después cambias lo que no te guste.</span>`
+            : `<span class="ayuda">✨ <b>Carga una foto</b> (más abajo, en Fotos) y aquí aparece el botón <b>Generar con IA</b> para que la IA llene el nombre, la descripción y las características.</span>`}</div>
           <div class="fila">
             <label class="f">Nombre<input type="text" data-k="nombre" value="${esc(x.nombre)}" placeholder="Ej. Cama Aurora"></label>
             <label class="f">Categoría<select data-k="cat">${categorias().map(c => `<option value="${esc(c.id)}" ${x.cat === c.id ? "selected" : ""}>${esc(c.nombre)}${c.visible === false ? " (oculta)" : ""}</option>`).join("")}</select></label>
@@ -543,6 +596,22 @@ function editarProducto(p){
     ed.querySelectorAll("[data-f-der]").forEach(b => b.addEventListener("click", () => mover(+b.dataset.fDer, +b.dataset.fDer + 1)));
     ed.querySelectorAll("[data-f-quitar]").forEach(b => b.addEventListener("click", () => { const l = fotos(); l.splice(+b.dataset.fQuitar, 1); x.fotos = l; x.img = l[0] || ""; render(); }));
     ed.querySelectorAll("[data-cerrar]").forEach(b => b.addEventListener("click", cerrarEditor));
+    if ($("e-ia")) $("e-ia").addEventListener("click", async () => {
+      const lleno = (x.nombre || "").trim() || (x.desc || "").trim() || (x.ficha.feat || []).length;
+      if (lleno && !confirm("La IA va a reemplazar el nombre, la descripción, las características y la ficha técnica que ya tiene. ¿Seguir?")) return;
+      const b = $("e-ia"); b.disabled = true; b.textContent = "✨ Mirando la foto…";
+      try {
+        const o = await generarConIA(x, fotos()[0]);
+        if (o.nombre) x.nombre = o.nombre;
+        if (o.desc) x.desc = o.desc;
+        if (Array.isArray(o.feat) && o.feat.length) x.ficha.feat = o.feat.map(String).filter(Boolean).slice(0, 5);
+        if (o.ficha && typeof o.ficha === "object") for (const [k, v] of Object.entries(o.ficha)) if (v && ["cabecero", "base", "patas", "asiento", "medidas", "material", "acabado"].includes(k)) x.ficha[k] = String(v);
+        if (o.cat && categorias().some(c => c.id === o.cat) && !x.id && o.cat !== x.cat) { x.cat = o.cat; if (tipoCat(x.cat) === "camas" && !x.linea) x.linea = Object.keys(lineas)[0]; }
+        if (o.linea && lineas[o.linea] && tipoCat(x.cat) === "camas" && !x.id) x.linea = o.linea;
+        render(); toast("Listo ✨ Revisa lo que escribió la IA, cambia lo que quieras y toca GUARDAR.");
+        const n = ed.querySelector('[data-k="nombre"]'); if (n) { n.focus(); n.select(); }
+      } catch (e) { toast(e.message || "La IA no pudo generar los textos."); b.disabled = false; b.textContent = "✨ Generar con IA"; }
+    });
     $("e-guardar").addEventListener("click", async () => {
       if (!x.nombre.trim()) return toast("Escribe el nombre del producto.");
       const b = $("e-guardar"); b.disabled = true; b.textContent = "Guardando…";
@@ -755,6 +824,7 @@ function pintarPagos(){
   $("pg-guardar").addEventListener("click", async () => { try { await guardarConfig(); toast("Datos de pago guardados."); } catch (err) { toast("No se pudo guardar: " + (err.message || err)); } });
 }
 </script>
+<script src="gemini.js"></script>
 <script src="menu.js"></script>
 <script>if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));</script>
 </body>
