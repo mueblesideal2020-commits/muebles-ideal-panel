@@ -131,6 +131,15 @@ table.ed input[type=text], table.ed input[type=number] { padding: 7px 8px; }
 .ia-fila .ayuda { flex: 1 1 260px; margin: 0; }
 .ia-btn { background: linear-gradient(135deg, #e8571e, #b08a55); color: #fff; border: 0; font-weight: 600; }
 .ia-btn:disabled { opacity: .7; }
+
+/* Correcciones: botones del encabezado azul y buscador en el teléfono */
+.top .btn.borde { background: rgba(255,255,255,.14) !important; color: #fff !important; border-color: rgba(255,255,255,.5) !important; }
+.top .btn.borde:hover { background: rgba(255,255,255,.24) !important; }
+@media (max-width: 640px) {
+  .barra h2 { flex: 1 1 auto; }
+  .barra input, .barra select { flex: 1 1 100% !important; min-width: 0 !important; width: 100% !important; order: 2; }
+  .barra select { order: 3; }
+}
 </style>
 <link rel="stylesheet" href="tema.css">
 <link rel="manifest" href="manifest.webmanifest">
